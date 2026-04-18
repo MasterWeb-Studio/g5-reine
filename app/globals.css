@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens CSS variable olarak inject edilir.
+ * Scaffolder bu dosyanın :root bloğunu tokens'la üzerine yazar.
+ * Aşağıdaki değerler varsayılan (tokens yoksa fallback).
+ */
+:root {
+  --color-primary: #C9485B;
+  --color-secondary: #2B2222;
+  --color-accent: #E8A9A0;
+  --color-background: #FBF1EE;
+  --color-foreground: #2B2222;
+  --color-muted: #8A7A77;
+  --color-border: #EBD9D4;
+
+  --font-heading: "Playfair Display", system-ui, sans-serif;
+  --font-body: "Nunito Sans", system-ui, sans-serif;
+  --font-heading-weight: 500;
+  --font-body-weight: 400;
+
+  --radius: 0.25rem;
+  --container-width: 1200px;
+}
+
+@theme inline {
+  --color-primary: var(--color-primary);
+  --color-secondary: var(--color-secondary);
+  --color-accent: var(--color-accent);
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --radius: var(--radius);
+}
+
+html, body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+  font-weight: var(--font-body-weight);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: -0.02em;
+}
+
+* { border-color: var(--color-border); }
+
+/* Utility helpers */
+.container-custom {
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
